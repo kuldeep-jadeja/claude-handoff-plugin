@@ -25,7 +25,7 @@ In Cloudflare, create a Worker from this GitHub repository with these build sett
 
 | Setting | Value |
 | :-- | :-- |
-| Name | `handoff` (must match `wrangler.jsonc`) |
+| Name | `claude-handoff-plugin` (must match `wrangler.jsonc`) |
 | Root directory | `site` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |

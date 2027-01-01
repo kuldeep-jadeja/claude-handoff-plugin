@@ -3,6 +3,8 @@
   <img alt="handoff. Pick up exactly where you left off. Your agent leaves a note before you clear the session, and the next one reads it first, in Claude Code, Kiro or Antigravity." src="assets/banner-light.png">
 </picture>
 
+**Website:** [claude-handoff-plugin.kuldeep-jadeja.workers.dev](https://claude-handoff-plugin.kuldeep-jadeja.workers.dev)
+
 You clear the session, restart, or a long conversation gets compacted, and the agent forgets what it was doing. **handoff** fixes that. Before you clear, the agent writes a short note: the goal, what is done, the very next step, and the decisions made along the way. The next session loads that note first, tells you in one line where you stopped, and asks before carrying on.
 
 It works in **Claude Code**, **Google Antigravity** and **Kiro**. All three use the same `knowledge/handoffs/` folder in your project, so you can stop in one tool and pick up in another.
