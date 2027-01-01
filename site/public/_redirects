@@ -1,0 +1,2 @@
+# Google checks this exact address. Without the rewrite, Cloudflare redirects .html away.
+/google0e82900f0ee60716.html /google0e82900f0ee60716 200
