@@ -1,0 +1,29 @@
+---
+/** Commands to copy. main.ts runs the buttons. */
+interface Props {
+  list: string[];
+  label: string;
+}
+const { list, label } = Astro.props;
+---
+
+<ul class="cmds" aria-label={label}>
+  {
+    list.map((command) => (
+      <li>
+        {/* Breaks between words first, and inside a long address only when it has to. */}
+        <code>
+          {command.split(' ').map((word, i) => (
+            <>
+              {i > 0 && ' '}
+              <span>{word}</span>
+            </>
+          ))}
+        </code>
+        <button type="button" class="copy" data-copy={command} aria-label={`Copy ${command}`}>
+          Copy
+        </button>
+      </li>
+    ))
+  }
+</ul>

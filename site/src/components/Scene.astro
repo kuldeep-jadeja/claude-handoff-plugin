@@ -1,0 +1,46 @@
+---
+/** A long chat, four lines marked, /clear, and the note they become. marker.ts plays it on scroll. */
+import { CHAT, NOTE } from '../content';
+
+// The chat disappears three words at a time. Golden-ratio steps spread the order evenly over the page.
+let n = 0;
+const parts = CHAT.map((part) =>
+  typeof part === 'number'
+    ? { keep: part, ...NOTE[part]! }
+    : (part.match(/\S+(?: \S+){0,2}/g) ?? []).map((words) => ({ words, d: ((++n * 0.618034) % 1).toFixed(3) })),
+);
+---
+
+<section class="scene" aria-label="A made-up chat, and the four lines handoff keeps from it">
+  <div class="page wrap">
+    <p class="talk">
+      {
+        parts.map((part) =>
+          Array.isArray(part) ? (
+            part.map((w) => (
+              <>
+                <span class="w" style={`--d:${w.d}`}>{w.words}</span>{' '}
+              </>
+            ))
+          ) : (
+            <>
+              <mark data-k={part.keep} style={`--m:var(--${part.ink})`}>{part.line}</mark>{' '}
+            </>
+          ),
+        )
+      }
+    </p>
+    <div class="typed" aria-hidden="true">/clear</div>
+    <div class="sheet" aria-hidden="true">
+      <p class="hd ttl"># Handoff: Login timeout bug</p>
+      {
+        NOTE.map((x, i) => (
+          <>
+            <p class="hd">## {x.heading}</p>
+            <p class="slot" data-s={i}>{x.line}</p>
+          </>
+        ))
+      }
+    </div>
+  </div>
+</section>
