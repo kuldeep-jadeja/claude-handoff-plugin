@@ -1,208 +1,148 @@
 ---
-import '../styles.css';
-import newsreader from '../fonts/newsreader-latin-400.woff2?url';
-import mono from '@fontsource-variable/ubuntu-sans-mono/files/ubuntu-sans-mono-latin-wght-normal.woff2?url';
+import Page from '../layouts/Page.astro';
 import Commands from '../components/Commands.astro';
 import Scene from '../components/Scene.astro';
-import { INSTALL, QUESTIONS, REPO, SAFE, TOOLS, USES } from '../content';
+import { GUIDES, INSTALL, QUESTIONS, REPO, SAFE, TOOLS, USES } from '../content';
 
 const title = 'handoff: keep your context after /clear in Claude Code';
 const description =
   'A free plugin for Claude Code, Kiro and Antigravity. Your agent saves a short note before you clear the session, and the next session reads it first.';
 
-// Search engines and link previews need the full address. astro.config.mjs sets it.
 const root = new URL('/', Astro.site).href;
-const preview = `${root}social-preview.png`;
 
-const facts = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'WebSite', name: 'handoff', url: root },
-    {
-      '@type': 'SoftwareApplication',
-      name: 'handoff',
-      description,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Linux, macOS, Windows',
-      url: root,
-      image: preview,
-      sameAs: REPO,
-      license: `${REPO}/blob/main/LICENSE`,
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-      author: { '@type': 'Person', name: 'Kuldeep Jadeja', url: 'https://github.com/kuldeep-jadeja' },
-    },
-  ],
-};
+const facts = [
+  { '@type': 'WebSite', name: 'handoff', url: root },
+  {
+    '@type': 'SoftwareApplication',
+    name: 'handoff',
+    description,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Linux, macOS, Windows',
+    url: root,
+    image: `${root}social-preview.png`,
+    sameAs: REPO,
+    license: `${REPO}/blob/main/LICENSE`,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: 'Kuldeep Jadeja', url: 'https://github.com/kuldeep-jadeja' },
+  },
+];
 
 // The strokes of the safety paragraph follow one another, 250 ms apart.
 let stroke = 0;
 const safe = SAFE.map((x) => (typeof x === 'string' ? x : { ...x, wait: stroke++ * 250 }));
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#fefefe" />
-    <link rel="canonical" href={root} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
-    <link rel="apple-touch-icon" href="/icon.png" />
-    <link rel="preload" as="font" type="font/woff2" href={newsreader} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
-    <meta property="og:site_name" content="handoff" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Clear the chat. Keep the point." />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={root} />
-    <meta property="og:image" content={preview} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Clear the chat. Keep the point. The last two words are marked with a yellow highlighter." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(facts)} />
+<Page {title} {description} headline="Clear the chat. Keep the point." {facts} home>
+  <Fragment slot="head">
     {/* The scene takes its full height before the first paint, so #install and a reload land in the right place. */}
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('live');
     </script>
-    <noscript><style is:inline>.copy { display: none; }</style></noscript>
-  </head>
-  <body>
-    <a class="skip" href="#install">Skip to install</a>
-    <header class="top wrap">
-      <a href="#top">handoff</a>
-      <nav aria-label="Page">
-        <a href="#install">Install</a>
-        <a href="#questions">Questions</a>
-        <a href={REPO}>GitHub</a>
-      </nav>
-    </header>
-    <main id="main">
-      <section class="hero wrap" id="top">
-        <h1>
-          <span>Clear the</span> <span>chat. Keep</span> <span><mark>the point.</mark></span>
-        </h1>
-        <canvas id="ink" aria-hidden="true"></canvas>
-        <div class="row">
-          <p class="lead">
-            A free plugin for Claude Code, Kiro and Antigravity. Your agent leaves a note before you clear the session,
-            and the next one reads it first.
-          </p>
-          <Commands list={INSTALL} label="Install in Claude Code" />
-        </div>
-      </section>
+  </Fragment>
+  <section class="hero wrap" id="top">
+    <h1>
+      <span>Clear the</span> <span>chat. Keep</span> <span><mark>the point.</mark></span>
+    </h1>
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <div class="row">
+      <p class="lead">
+        A free plugin for Claude Code, Kiro and Antigravity. Your agent leaves a note before you clear the session,
+        and the next one reads it first.
+      </p>
+      <Commands list={INSTALL} label="Install in Claude Code" />
+    </div>
+  </section>
 
-      <Scene />
+  <Scene />
 
-      <section class="reply wrap" aria-label="What the next session says">
-        <p>The next session finds the note by itself, in whichever of the three tools you open.</p>
-        <blockquote>
-          “We were fixing the login timeout. Next, the test for a session 59 minutes old. <mark>Continue from here?</mark>”
-        </blockquote>
-        <p>
-          Then it waits for your yes. The note is one plain file in your project, <code>knowledge/handoffs/CURRENT.md</code>,
-          under 60 lines.
-        </p>
-      </section>
+  <section class="reply wrap" aria-label="What the next session says">
+    <p>The next session finds the note by itself, in whichever of the three tools you open.</p>
+    <blockquote>
+      “We were fixing the login timeout. Next, the test for a session 59 minutes old. <mark>Continue from here?</mark>”
+    </blockquote>
+    <p>
+      Then it waits for your yes. The note is one plain file in your project, <code>knowledge/handoffs/CURRENT.md</code>,
+      under 60 lines.
+    </p>
+  </section>
 
-      <section class="safe wrap" aria-labelledby="safe-title">
-        <h2 id="safe-title">Safe by default</h2>
-        <p class="prose">{safe.map((x) => (typeof x === 'string' ? x : <mark style={`--m:var(--${x.ink});--w:${x.wait}ms`}>{x.mark}</mark>))}</p>
-      </section>
+  <section class="safe wrap" aria-labelledby="safe-title">
+    <h2 id="safe-title">Safe by default</h2>
+    <p class="prose">{safe.map((x) => (typeof x === 'string' ? x : <mark style={`--m:var(--${x.ink});--w:${x.wait}ms`}>{x.mark}</mark>))}</p>
+  </section>
 
-      <section class="fill" id="install" aria-labelledby="install-title">
-        <div class="wrap inst">
-          <div>
-            <h2 id="install-title">Install</h2>
-            <p>All three tools share one folder of notes, so you can stop in one and carry on in another.</p>
-          </div>
-          <div class="tools">
-            <div class="tabs" role="tablist" aria-label="Your tool" hidden>
-              {
-                TOOLS.map((t, i) => (
-                  <button type="button" role="tab" id={`t-${t.id}`} aria-controls={`p-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-                    {t.name}
-                  </button>
-                ))
-              }
-            </div>
-            {
-              TOOLS.map((t) => (
-                <div class="panel" role="tabpanel" id={`p-${t.id}`} aria-labelledby={`t-${t.id}`}>
-                  <h3>{t.name}</h3>
-                  <Commands list={t.commands} label={`Install: ${t.name}`} />
-                  <p>{t.note}</p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </section>
-
-      <section class="block wrap" id="use" aria-labelledby="use-title">
-        <h2 id="use-title">Just say it</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">You want to</th>
-              <th scope="col">Say</th>
-              <th scope="col">Claude Code, Antigravity</th>
-              <th scope="col">Kiro</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              USES.map((u) => (
-                <tr>
-                  <td>{u.want}</td>
-                  <td>{u.say}</td>
-                  <td data-l="Claude Code, Antigravity">{u.claude && <code>{u.claude}</code>}</td>
-                  <td data-l="Kiro">{u.kiro && <code>{u.kiro}</code>}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </section>
-
-      <section class="block wrap qa" id="questions" aria-labelledby="questions-title">
-        <h2 id="questions-title">Questions</h2>
-        <div>
+  <section class="fill" id="install" aria-labelledby="install-title">
+    <div class="wrap inst">
+      <div>
+        <h2 id="install-title">Install</h2>
+        <p>All three tools share one folder of notes, so you can stop in one and carry on in another.</p>
+      </div>
+      <div class="tools">
+        <div class="tabs" role="tablist" aria-label="Your tool" hidden>
           {
-            QUESTIONS.map((x) => (
-              <details>
-                <summary><span>{x.q}</span></summary>
-                <p>{x.a}</p>
-              </details>
+            TOOLS.map((t, i) => (
+              <button type="button" role="tab" id={`t-${t.id}`} aria-controls={`p-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+                {t.name}
+              </button>
             ))
           }
         </div>
-      </section>
-    </main>
-    <div class="end">
-      <section class="wrap" aria-labelledby="fin">
-        <h2 id="fin">Now you can clear.</h2>
-        <Commands list={INSTALL} label="Install in Claude Code" />
-      </section>
-      <footer class="wrap">
-        <nav aria-label="Repository">
-          <a href={REPO}>Source on GitHub</a>
-          <a href={`${REPO}/blob/main/docs/antigravity.md`}>Antigravity guide</a>
-          <a href={`${REPO}/blob/main/docs/kiro.md`}>Kiro guide</a>
-          <a href={`${REPO}/issues`}>Report an issue</a>
-        </nav>
-        <p>
-          Made by <a href="https://github.com/kuldeep-jadeja">Kuldeep Jadeja</a>. MIT licence. Built with{' '}
-          <a href="/licences.txt">open fonts and code</a>.
-        </p>
-      </footer>
+        {
+          TOOLS.map((t) => (
+            <div class="panel" role="tabpanel" id={`p-${t.id}`} aria-labelledby={`t-${t.id}`}>
+              <h3>{t.name}</h3>
+              <Commands list={t.commands} label={`Install: ${t.name}`} />
+              <p>{t.note}</p>
+            </div>
+          ))
+        }
+      </div>
     </div>
-    <p class="unseen" role="status"></p>
-    <script src="../main.ts"></script>
-  </body>
-</html>
+  </section>
+
+  <section class="block wrap" id="use" aria-labelledby="use-title">
+    <h2 id="use-title">Just say it</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">You want to</th>
+          <th scope="col">Say</th>
+          <th scope="col">Claude Code, Antigravity</th>
+          <th scope="col">Kiro</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          USES.map((u) => (
+            <tr>
+              <td>{u.want}</td>
+              <td>{u.say}</td>
+              <td data-l="Claude Code, Antigravity">{u.claude && <code>{u.claude}</code>}</td>
+              <td data-l="Kiro">{u.kiro && <code>{u.kiro}</code>}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block wrap qa" id="questions" aria-labelledby="questions-title">
+    <div>
+      <h2 id="questions-title">Questions</h2>
+      <ul class="more" aria-label="Guides">
+        {GUIDES.map((g) => <li><a href={g.href}>{g.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      {
+        QUESTIONS.map((x) => (
+          <details>
+            <summary><span>{x.q}</span></summary>
+            <p>{x.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+  <script src="../home.ts"></script>
+</Page>

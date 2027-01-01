@@ -1,0 +1,110 @@
+---
+import Commands from '../components/Commands.astro';
+import { INSTALL } from '../content';
+import Page from '../layouts/Page.astro';
+import { article } from '../schema';
+
+// What /clear, /resume, /compact and CLAUDE.md do comes from code.claude.com/docs (commands, sessions, memory).
+const title = 'How to keep context after /clear in Claude Code';
+const description =
+  'What /clear keeps, what it drops, and four ways to carry your work into the next Claude Code session: /resume, /compact, CLAUDE.md and a handoff note.';
+
+const SAVE =
+  'Write knowledge/handoffs/CURRENT.md for a new session: the goal, what is done with file paths, the very next step, and the decisions with their reasons. Under 60 lines. No passwords, keys or tokens.';
+const LOAD = 'Read knowledge/handoffs/CURRENT.md, tell me where we stopped, and wait for my yes.';
+---
+
+<Page {title} {description} headline={title} facts={article(Astro, title, description)}>
+  <article class="guide wrap">
+    <header>
+      <h1>Keep your context <mark>after /clear</mark></h1>
+      <p>
+        In Claude Code, /clear starts a new conversation with an empty context. The next one doesn’t know what you were
+        fixing or why. Here is what survives, and four ways to carry the rest over.
+      </p>
+    </header>
+
+    <section class="part" aria-labelledby="keeps">
+      <h2 id="keeps">What /clear keeps</h2>
+      <div>
+        <ul class="dots">
+          <li>Your files. /clear empties the conversation, not the project.</li>
+          <li>CLAUDE.md and auto memory. Claude Code loads both again in every session.</li>
+          <li>The old conversation. It is saved, and /resume finds it.</li>
+        </ul>
+        <p>
+          What the new conversation doesn’t have is the state of the work: the goal, what you tried, what you decided, and
+          the next step.
+        </p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="ways">
+      <h2 id="ways">Four ways to carry it over</h2>
+      <div>
+        <h3>Bring the old chat back with /resume</h3>
+        <p>
+          Run <code>/resume</code> and pick the conversation. All of it returns, including the length that made you clear it.
+          A name makes it easier to find: <code>/clear login-timeout</code> labels the chat you are leaving.
+        </p>
+        <h3>Shorten it with /compact</h3>
+        <p>
+          <code>/compact</code> replaces the history with a summary and carries on in the same conversation. You can say what
+          matters: <code>/compact keep the API changes and the test commands</code>.
+        </p>
+        <h3>Put lasting rules in CLAUDE.md</h3>
+        <p>
+          Build commands, conventions and “never touch this folder” belong there, because every session reads it. Where you
+          stopped today doesn’t: tomorrow it is out of date.
+        </p>
+        <h3>Leave a note for the next session</h3>
+        <p>Before you clear, ask Claude to write down where you are:</p>
+        <Commands list={[SAVE]} label="Prompt that saves a note" />
+        <p>After /clear, start with:</p>
+        <Commands list={[LOAD]} label="Prompt that loads the note" />
+        <p>
+          The new session starts small and still knows the next step. Keep the folder out of git if your notes are only for
+          you.
+        </p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="which">
+      <h2 id="which">Which one to use</h2>
+      <div>
+        <table>
+          <thead>
+            <tr><th scope="col">What happened</th><th scope="col">Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>You cleared by mistake</td><td><code>/resume</code></td></tr>
+            <tr><td>Same task, long chat</td><td><code>/compact</code></td></tr>
+            <tr><td>You repeat the same instruction every day</td><td>CLAUDE.md</td></tr>
+            <tr><td>You want an empty context and the same task</td><td>A handoff note</td></tr>
+            <tr><td>You are moving to another tool</td><td>A handoff note</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="plugin">
+      <h2 id="plugin">Or let the plugin do it</h2>
+      <div>
+        <p>
+          handoff is a free plugin that writes and loads the note for you. Say “I’m going to clear” and it saves the note.
+          After /clear, a restart or compaction, the next session reads it first, tells you where you stopped and asks before
+          it goes on.
+        </p>
+        <p>
+          If you forget to save, it still keeps your branch, uncommitted files, recent commits and last prompts. It leaves
+          passwords and keys out, and keeps the notes out of your commits.
+        </p>
+        <Commands list={INSTALL} label="Install handoff in Claude Code" />
+        <p>
+          Run both inside Claude Code, then restart it. It needs Python 3. Using Kiro too? You can{' '}
+          <a href="/claude-code-to-kiro/">move the same session to Kiro</a>.
+        </p>
+      </div>
+    </section>
+  </article>
+</Page>

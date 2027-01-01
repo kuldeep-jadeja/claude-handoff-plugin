@@ -1,0 +1,90 @@
+---
+import '../styles.css';
+import newsreader from '../fonts/newsreader-latin-400.woff2?url';
+import mono from '@fontsource-variable/ubuntu-sans-mono/files/ubuntu-sans-mono-latin-wght-normal.woff2?url';
+import Commands from '../components/Commands.astro';
+import { INSTALL, REPO } from '../content';
+
+/** What every page shares: the head, the top line, the pink end with the install commands, and the footer. */
+interface Props {
+  title: string;
+  description: string;
+  /** The line a shared link shows. */
+  headline: string;
+  /** schema.org entries for this page. */
+  facts: object[];
+  home?: boolean;
+}
+const { title, description, headline, facts, home = false } = Astro.props;
+
+// Search engines and link previews need the full address. astro.config.mjs sets it.
+const here = new URL(Astro.url.pathname, Astro.site).href;
+const preview = new URL('/social-preview.png', Astro.site).href;
+const up = home ? '' : '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#fefefe" />
+    <link rel="canonical" href={here} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={newsreader} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
+    <meta property="og:site_name" content="handoff" />
+    <meta property="og:type" content={home ? 'website' : 'article'} />
+    <meta property="og:title" content={headline} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={here} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Clear the chat. Keep the point. The last two words are marked with a yellow highlighter." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': facts })} />
+    <slot name="head" />
+    <noscript><style is:inline>.copy { display: none; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href={home ? '#install' : '#main'}>{home ? 'Skip to install' : 'Skip to the guide'}</a>
+    <header class="top wrap">
+      <a href={home ? '#top' : '/'}>handoff</a>
+      <nav aria-label="Page">
+        <a href={`${up}#install`}>Install</a>
+        <a href={`${up}#questions`}>Questions</a>
+        <a href={REPO}>GitHub</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <div class="end">
+      <section class="wrap" aria-labelledby="fin">
+        <h2 id="fin">Now you can clear.</h2>
+        <Commands list={INSTALL} label="Install in Claude Code" />
+      </section>
+      <footer class="wrap">
+        <nav aria-label="Repository">
+          <a href={REPO}>Source on GitHub</a>
+          <a href={`${REPO}/blob/main/docs/antigravity.md`}>Antigravity guide</a>
+          <a href={`${REPO}/blob/main/docs/kiro.md`}>Kiro guide</a>
+          <a href={`${REPO}/issues`}>Report an issue</a>
+        </nav>
+        <p>
+          Made by <a href="https://github.com/kuldeep-jadeja">Kuldeep Jadeja</a>. MIT licence. Built with{' '}
+          <a href="/licences.txt">open fonts and code</a>.
+        </p>
+      </footer>
+    </div>
+    <p class="unseen" role="status"></p>
+    <script src="../main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+---
+import Commands from '../components/Commands.astro';
+import { INSTALL, REPO, TOOLS } from '../content';
+import Page from '../layouts/Page.astro';
+import { article } from '../schema';
+
+// The steps come from README.md and docs/kiro.md. Change those first.
+const title = 'How to move a session from Claude Code to Kiro';
+const description =
+  'Stop in Claude Code and carry on in Kiro, or the other way round. One note in your project folder holds the goal, the next step and the decisions.';
+const kiro = TOOLS.find((t) => t.id === 'kiro')!.commands;
+---
+
+<Page {title} {description} headline={title} facts={article(Astro, title, description)}>
+  <article class="guide wrap">
+    <header>
+      <h1>From Claude Code <mark>to Kiro</mark></h1>
+      <p>
+        Your conversation stays in Claude Code. A note in the project folder can go anywhere. Save one before you stop, and
+        Kiro picks up from the next step.
+      </p>
+    </header>
+
+    <section class="part" aria-labelledby="install-both">
+      <h2 id="install-both">Install it in both</h2>
+      <div>
+        <h3>Claude Code</h3>
+        <Commands list={INSTALL} label="Install in Claude Code" />
+        <p>Run both inside Claude Code, then restart it so the hooks load.</p>
+        <h3>Kiro</h3>
+        <Commands list={kiro.slice(0, 1)} label="Install in Kiro" />
+        <p>The Kiro IDE reads hooks per project, so run this one from the project folder too:</p>
+        <Commands list={kiro.slice(1)} label="Add the hooks to a project, for the Kiro IDE" />
+        <p>
+          Both tools need Python 3 on your PATH. For Windows, see the{' '}
+          <a href={`${REPO}/blob/main/docs/kiro.md`}>Kiro guide on GitHub</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="move">
+      <h2 id="move">Move the session</h2>
+      <div>
+        <h3>Save in Claude Code</h3>
+        <p>
+          Say “I’m going to clear”, or run <code>/handoff:handoff</code>. Claude writes{' '}
+          <code>knowledge/handoffs/CURRENT.md</code> and tells you it is safe to stop.
+        </p>
+        <h3>Open the same folder in Kiro</h3>
+        <p>
+          Start a new session. The note loads first. To ask for it yourself, run <code>/handoff-resume</code>: Kiro tells you
+          where you stopped and the next step, then waits for your yes.
+        </p>
+        <h3>Go back the same way</h3>
+        <p>
+          In Kiro, say “I’m going to clear” or run <code>/handoff</code>. The next Claude Code session in that folder reads
+          the new note.
+        </p>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="travels">
+      <h2 id="travels">What travels</h2>
+      <div>
+        <h3>In the note</h3>
+        <ul class="dots">
+          <li>The goal, and what is done, with file paths</li>
+          <li>The very next step</li>
+          <li>Decisions and the reasons for them</li>
+          <li>The branch, uncommitted files and anything still running</li>
+        </ul>
+        <h3>Left behind</h3>
+        <ul class="dots">
+          <li>The full chat. The note stays under 60 lines</li>
+          <li>Passwords, keys and tokens. The note names the environment variable instead</li>
+          <li>Your CLAUDE.md. Kiro keeps its own rules in steering files</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="know">
+      <h2 id="know">Good to know</h2>
+      <div>
+        <ul class="dots">
+          <li>
+            Notes stay on your computer, out of git. To carry on from another computer, set{' '}
+            <code>HANDOFF_GIT_EXCLUDE=0</code>, delete the <code>/knowledge/handoffs/</code> line from{' '}
+            <code>.git/info/exclude</code> and commit them.
+          </li>
+          <li>A note older than 14 days doesn’t load by itself. <code>/handoff-resume</code> still opens it.</li>
+          <li>If the note was saved on another branch, you hear that first.</li>
+          <li>
+            In the Kiro command line, loading by itself has only been checked with simulated input so far. If nothing shows
+            up, run <code>/handoff-resume</code>.
+          </li>
+          <li>
+            Antigravity reads the same folder. Its commands are the same as in Claude Code: <code>/handoff:handoff</code> and{' '}
+            <code>/handoff:resume</code>.
+          </li>
+        </ul>
+        <p>
+          Staying in Claude Code? Read how to <a href="/keep-context-after-clear/">keep your context after /clear</a>.
+        </p>
+      </div>
+    </section>
+  </article>
+</Page>

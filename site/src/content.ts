@@ -48,6 +48,7 @@ export const SAFE: (string | { mark: string; ink: Ink })[] = [
   ', and nothing leaves your machine.',
 ];
 
+/** Found by id, so the guides repeat the same commands. */
 export const TOOLS: { id: string; name: string; commands: string[]; note: string }[] = [
   {
     id: 'claude',
@@ -114,4 +115,9 @@ export const QUESTIONS = [
     q: 'I want my handoffs in the repo',
     a: 'Set HANDOFF_GIT_EXCLUDE=0 and delete the /knowledge/handoffs/ line from .git/info/exclude.',
   },
+];
+
+export const GUIDES = [
+  { href: '/keep-context-after-clear/', name: 'Keep your context after /clear in Claude Code' },
+  { href: '/claude-code-to-kiro/', name: 'Move a session from Claude Code to Kiro' },
 ];

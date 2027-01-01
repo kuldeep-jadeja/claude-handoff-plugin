@@ -150,6 +150,23 @@ summary span { background: linear-gradient(var(--y), var(--y)) 0 62% / 0 78% no-
 details[open] summary span { background-size: 100% 78%; }
 details p { padding-bottom: 28px; max-width: 58ch; }
 
+/* Guides */
+.more { margin-top: 28px; }
+.more a { display: inline-block; padding-block: 8px; }
+.guide h1 { font-size: clamp(3rem, 8.6vw, 8.5rem); line-height: .92; letter-spacing: -.05em; max-width: 11em; margin-left: -.03em; }
+.guide header { padding-block: clamp(32px, 5vw, 80px) var(--pad); }
+.guide header p { margin-top: 32px; max-width: 30em; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.3; letter-spacing: -.015em; }
+.part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; border-top: 1px solid var(--ink); padding-block: 32px clamp(64px, 7vw, 112px); }
+.part h2 { font-size: clamp(2rem, 3.5vw, 3.375rem); line-height: 1.02; }
+.part > div { font-size: clamp(1.1875rem, 1.5vw, 1.375rem); }
+.part > div > * + * { margin-top: 20px; }
+.part > div > h3:not(:first-child) { margin-top: 48px; }
+.part p, .part .dots { max-width: 36em; }
+.part .dots li { padding-left: 1.1em; text-indent: -1.1em; }
+.part .dots li::before { content: '\2013'; display: inline-block; width: 1.1em; text-indent: 0; }
+.part .dots li + li { margin-top: 8px; }
+.part table { margin-top: 0; font-size: inherit; }
+
 /* The end */
 .end { background: var(--p); padding-block: var(--pad) 20px; --line: var(--line-p); --focus: var(--ink); }
 .end h2 { font-size: clamp(3.25rem, 12vw, 13rem); line-height: .82; letter-spacing: -.06em; }
@@ -168,7 +185,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (max-width: 860px) {
-  .hero .row, .inst, .qa { grid-template-columns: minmax(0, 1fr); }
+  .hero .row, .inst, .qa, .part { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 19.5vw; line-height: .84; }
   .hero { justify-content: flex-start; gap: 36px; }
   .talk { text-align: start; line-height: 1.36; }
